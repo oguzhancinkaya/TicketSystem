@@ -1,0 +1,24 @@
+﻿@model EntityLayer.Concrete.employeeinfo
+@{
+    ViewData["Title"] = "GetInfo";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<br />
+@using (Html.BeginForm("UpdateInfo", "administrator", FormMethod.Post))
+{
+    <b>ID</b>
+    @Html.TextBoxFor(x => x.id, new { @class = "form-control" })
+    <br />
+
+    <b>Durum</b>
+    @Html.DropDownListFor(x => x.StatusID, (List<SelectListItem>)ViewBag.dgr, new { @class = "form-control" })
+    <br />
+
+    <b>Cevap</b>
+    @Html.TextBoxFor(x => x.feedback, new { @class = "form-control" })
+    <br />
+
+    <button class="btn btn-default" style="background-color:#ff6a00; color:white;">Bilgileri Güncelle</button>
+}
+
